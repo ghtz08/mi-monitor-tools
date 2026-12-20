@@ -26,7 +26,7 @@
 | `bash build.sh bench` | 构建独立性能测试包，配合 `bench/measure.sh` 和 `bench/summary.py` 使用 |
 | `bash build.sh trial` | 构建会尝试从 DP 切到 HDMI 1 的实验包，不得作为正式版发布 |
 
-修改逻辑时在 `tests/` 添加回归用例，覆盖状态冲突、短暂丢失、手动干预及无可用接口。回放脚本可选读取 `captures/passive3/samples.jsonl` 和 `captures/passive4/samples.jsonl`，缺少样本时显示回放零份。新增测试须能在无私人数据的环境中运行。
+修改逻辑时在 `tests/` 添加回归用例，覆盖状态冲突、短暂丢失、手动干预及无可用接口。回放脚本默认读取 `tests/fixtures/hdmi1.txt`，样本来源和验收步骤见[测试记录](docs/testing.md)。可额外读取 `captures/passive3/samples.jsonl` 和 `captures/passive4/samples.jsonl`，缺少本地快照时仍须通过公开样本检查。新增测试须能在无私人数据的环境中运行。
 
 实机操作前明确指定 `ANDROID_SERIAL`，核对型号与授权范围。安装、授权、重启、待机和主动切源会影响设备，不能作为默认离线验证步骤。实机结果需注明固件、接线、操作与现象。不要提交原始日志、私人采样、厂商文件、密码或密钥。
 

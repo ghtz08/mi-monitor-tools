@@ -107,7 +107,7 @@ fun main() {
     check(Parser.connection(tv, HDMI1, 0) == true)
     check(Parser.connection(tv, HDMI1, 2) == null)
     check(Parser.foreground("Permission Denial") == null)
-    check(Parser.foreground("topResumedActivity=ActivityRecord{8fd4f48 u0 com.xiaomi.mitv.tvplayer/.ExternalSourceActivity t4}") == true)
+    check(Parser.foreground("topResumedActivity=ActivityRecord{0 u0 com.xiaomi.mitv.tvplayer/.ExternalSourceActivity t0}") == true)
     var replayed = 0
     generateSequence(::readLine).forEach { line ->
         val (front, dump) = line.split(" ").map { String(java.util.Base64.getDecoder().decode(it)) }
@@ -118,6 +118,7 @@ fun main() {
         check(Parser.connection(dump, DP, null) == false)
         replayed++
     }
-    println("已回放 ${replayed} 份快照")
+    check(replayed > 0) { "缺少公开回放样本" }
+    println("已回放 1 份公开样本和 ${replayed - 1} 份本地快照")
     println("通过 ${count} 个搜索场景及优先级、解析检查")
 }

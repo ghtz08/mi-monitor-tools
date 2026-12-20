@@ -56,6 +56,13 @@ bash setup.sh background
 - 关闭「自动切换」即可停用。紧急停止用 `bash setup.sh stop`。若要彻底移除应用及其设置，执行 `adb -s "$ANDROID_SERIAL" uninstall local.mi.autoinput`。
 - 反馈问题时请注明型号、固件、接线和复现步骤，删除网络地址、设备编号等私人信息。
 
+## 进一步了解
+
+- [故障排查](docs/troubleshooting.md) · 看懂诊断结果，区分开机自启和深度待机恢复。
+- [运行原理](docs/architecture.md) · 了解为什么接线不代表有画面，以及助手什么时候会停止搜索。
+- [测试记录与复测清单](docs/testing.md) · 查看原型实测结果、公开回放样本和待验证场景。
+- [性能对比与复测](docs/performance.md) · 查看稳定播放时的历史开销和测量步骤。
+
 ## 从源码构建
 
 需要 Bash、JDK 17 或更高版本、Python 3、Kotlin 命令行编译器（支持 2.2 语言版本）、Android SDK 平台 36 和 Build Tools 36.0.0。设置 `ANDROID_HOME` 指向 SDK，默认使用 `~/.android/sdk`。未安装独立编译器时，脚本也能使用本机已有的 Gradle 9.6.1 编译器和 Kotlin 2.2.10 标准库缓存。
