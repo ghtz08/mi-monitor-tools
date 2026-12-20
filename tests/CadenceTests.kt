@@ -1,0 +1,50 @@
+package local.mi.autoinput
+
+fun checkCadence() {
+    val good = Reading(Port.HDMI1, true, Port.entries.toSet())
+    val cadence = Cadence()
+    check(cadence.candidate(0) == null)
+    cadence.verified(100, good, false)
+    check(cadence.candidate(60099) == good)
+    check(cadence.candidate(60100) == null)
+    check(cadence.after(160) == 840L)
+    check(cadence.after(2200) == 1000L)
+    cadence.invalidate()
+    check(cadence.candidate(500) == null)
+    cadence.idle()
+    check(cadence.delayMs == 5000L)
+    check(cadence.after(220) == 4780L)
+    cadence.verified(7000, good.copy(signal = false), true)
+    check(cadence.delayMs == 5000L && cadence.candidate(7100) == null)
+    cadence.invalidate()
+    check(cadence.delayMs == 1000L)
+    for (signal in listOf(null, false)) {
+        cadence.verified(10000, good.copy(signal = signal), false)
+        check(cadence.delayMs == 1000L && cadence.candidate(10001) == null)
+    }
+
+    val resumed = "mCreated=truemResumed=true mStopped=false mReallyStopped=false"
+    check(Player.resumed(resumed))
+    check(!Player.resumed(resumed.replace("mStopped=false", "mStopped=true")))
+    check(!Player.resumed(resumed.replace("Resumed=true", "Resumed=false")))
+    check(!Player.resumed("$resumed\n$resumed"))
+    check(!Player.resumed("permission denied"))
+
+    val search = Search()
+    search.tick(0, good)
+    val loss = good.copy(signal = false)
+    check(search.tick(1000, loss) == null)
+    check(search.countingDown)
+    search.stop("screen off")
+    check(!search.countingDown && !search.switching)
+    for (second in 10..29) check(search.tick(second * 1000L, loss) == null)
+    check(search.tick(30000, loss) == Port.HDMI2)
+    check(search.switching)
+    search.stop("leave player")
+    check(!search.switching)
+    val alone = loss.copy(connected = setOf(Port.HDMI1))
+    for (second in 40..60) check(search.tick(second * 1000L, alone) == null)
+    check(search.waitingForChange)
+    search.tick(65000, loss)
+    check(!search.waitingForChange && search.countingDown)
+}

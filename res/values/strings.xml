@@ -1,0 +1,3 @@
+<resources>
+    <string name="player_events_description">当小米播放器窗口变化时重新检查输入源。只接收播放器窗口状态通知。自动切换和开机自启由输入源助手设置控制。</string>
+</resources>
