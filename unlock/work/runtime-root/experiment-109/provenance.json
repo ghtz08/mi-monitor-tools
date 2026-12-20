@@ -1,0 +1,86 @@
+{
+  "status": "attempt_2_success_uid0_current_boot; cleanup_pending",
+  "created_utc": "2026-12-17T13:00:00Z",
+  "base": {
+    "project": "diabl0w/DFRoot",
+    "tag": "v4.7",
+    "commit": "49e992ef3c9f7ec03c8efea6e3cf552f7ec6a347",
+    "license": "LICENSE"
+  },
+  "attempt_1": {
+    "target_symbol": "_ZN7android4base10LogMessageD1Ev",
+    "apk_sha256": "b05a5545eb6699bb8e9cc20c2529819fd1025a83699aee797852b9b0f23c839d",
+    "result": "installed_and_launched_once; hook timed out; cleanup verified; no UID 0",
+    "preserved_path": "work/runtime-root/experiment-109/attempts/attempt-1/"
+  },
+  "attempt_2": {
+    "target_symbol": "_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc",
+    "apk_sha256": "c5504deae5a225e4490c7ba98026217c14b778c3349cd0a8d7b0fd7edc184407",
+    "result": "updated_installed_and_launched_once; uid=0 gid=0 context=u:r:shell:s0; Enforcing; same boot_id; cleanup_pending",
+    "evidence_dir": "work/runtime-root/logs/20261217T131407Z/",
+    "preserved_path": "work/runtime-root/experiment-109/attempts/attempt-2/"
+  },
+  "variant": {
+    "name": "DFRootMin-109-test-v2",
+    "package": "df.rootmin",
+    "version_code": 2,
+    "version_name": "0.2-test",
+    "min_sdk": 28,
+    "target_sdk": 34,
+    "permissions": [
+      "android.permission.INTERNET"
+    ],
+    "components": [
+      "df.rootmin.MainActivity"
+    ],
+    "extract_native_libs": true,
+    "signature_scheme": "v2",
+    "certificate_dn": "CN=DFRootMin Test",
+    "certificate_sha256": "7a48827d155290972204cffe1b6b7d60415f1e2aae20e6fd5bb5d2648f3b04e8"
+  },
+  "artifacts": {
+    "apk": {
+      "path": "work/runtime-root/experiment-109/build/DFRootMin-109-test-v2.apk",
+      "bytes": 24852,
+      "sha256": "c5504deae5a225e4490c7ba98026217c14b778c3349cd0a8d7b0fd7edc184407"
+    },
+    "libdfroot_stripped": {
+      "path": "work/runtime-root/experiment-109/build/libdfroot.stripped.so",
+      "bytes": 21016,
+      "sha256": "8c4d6188941d49e5214b5bdfdd18cefc823c4e8852c239e047b9b53af34f3355"
+    },
+    "libdfroot_unstripped": {
+      "path": "work/runtime-root/experiment-109/build/libdfroot.unstripped.so",
+      "bytes": 29896,
+      "sha256": "c32f0582ad1dd85106e176023cba23311b131e785d8400fb23fc45f0a72f1f9d"
+    },
+    "test_keystore": {
+      "path": "work/runtime-root/experiment-109/build/test.keystore",
+      "bytes": 2590,
+      "sha256": "73d771384a213ad54d89fefeea2276da1016f0917ec121c6d2d2b1b7dca8e81e"
+    }
+  },
+  "device_static_basis": {
+    "build_incremental": "OS3.0.109.0.UFFMAMN",
+    "kernel_release": "5.15.148-android14-11-g37010446f523",
+    "libbase_sha256": "e2ae544fd269592393a3f5568dda29a300ab6e20a55d57ad9b8f60b1f096f284",
+    "init_sha256": "847cf7f7b02baaebd71ca710c81d9bf75ac350811a717aa03a5133e937b0c915",
+    "target_symbol": "_ZN7android4base9ShouldLogENS0_11LogSeverityEPKc",
+    "target_symbol_file_offset": "0x249d0",
+    "target_first_instruction": "0xa9be7bfd",
+    "tail_code_cave_file_offset": "0x4c950",
+    "tail_code_cave_zero_slack": 1712,
+    "payload_length": 492,
+    "payload_padded": 496,
+    "payload_entry_delta": 172,
+    "hook_branch_encoding": "0x1400a00b"
+  },
+  "documented_limits": [
+    "Attempt 1 was installed and launched once; it did not obtain UID 0.",
+    "Attempt 1's page-cache writes and cleanup were verified; init did not execute the LogMessageD1Ev hook.",
+    "Attempt 2 was updated installed and launched once; it returned uid=0, gid=0, context=u:r:shell:s0, Enforcing, with full effective capabilities and the same boot_id.",
+    "The root shell is in the shell SELinux domain, not init and not Permissive; it is a current-boot-only result.",
+    "The root shell listener, host adb forward, /dev/df marker and test APK remain; cleanup requires a separate confirmation.",
+    "The bundled official DFRoot LKM vermagic was not tested by loading it."
+  ]
+}

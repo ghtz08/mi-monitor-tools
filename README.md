@@ -62,6 +62,7 @@ bash setup.sh background
 - [运行原理](docs/architecture.md) · 了解为什么接线不代表有画面，以及助手什么时候会停止搜索。
 - [测试记录与复测清单](docs/testing.md) · 查看原型实测结果、公开回放样本和待验证场景。
 - [性能对比与复测](docs/performance.md) · 查看稳定播放时的历史开销和测量步骤。
+- [运行时 Root 研究](unlock/docs/README.md) · 同一设备的独立研究资料与交接文档，不属于应用功能，操作前先读其接手规则。
 
 ## 从源码构建
 

@@ -1,0 +1,49 @@
+; Controlled root domains for the REDMI G Pro 27U experiment.
+; Trusted domains are per-domain permissive; untrusted apps and stock
+; system domains keep the stock enforcing policy.
+
+; Trusted root domains are intentionally not constrained by SELinux.
+(typepermissive init)
+(type dfrootd)
+(typeattributeset domain (dfrootd))
+(typepermissive dfrootd)
+(type dfroot_su)
+(typeattributeset domain (dfroot_su))
+(typepermissive dfroot_su)
+
+; File types for executables and the local Unix socket.
+(type dfrootd_exec)
+(typeattributeset file_type (dfrootd_exec))
+(typeattributeset exec_type (dfrootd_exec))
+(roletype object_r dfrootd_exec)
+
+(type dfroot_client_exec)
+(typeattributeset file_type (dfroot_client_exec))
+(typeattributeset exec_type (dfroot_client_exec))
+(roletype object_r dfroot_client_exec)
+
+(type dfroot_socket)
+(typeattributeset file_type (dfroot_socket))
+(roletype object_r dfroot_socket)
+
+; init starts the daemon through its labeled executable.
+(typetransition init dfrootd_exec process dfrootd)
+(allow init dfrootd (process (transition)))
+(allow init dfrootd_exec (file (ioctl read getattr lock map open execute watch watch_reads)))
+(allow dfrootd dfrootd_exec (file (ioctl read getattr lock map open execute entrypoint watch watch_reads)))
+
+; dfrootd starts the root shell in the unconstrained trusted domain.
+(typetransition dfrootd shell_exec process dfroot_su)
+(allow dfrootd dfroot_su (process (transition)))
+(allow dfrootd self (process (setexec)))
+(allow dfrootd shell_exec (file (ioctl read getattr lock map open execute watch watch_reads)))
+(allow dfroot_su shell_exec (file (ioctl read getattr lock map open execute entrypoint watch watch_reads)))
+
+; The shell-domain client may execute the client and talk to the broker.
+(allow shell dfroot_client_exec (file (ioctl read getattr lock map open execute execute_no_trans watch watch_reads)))
+(allow shell dfrootd (unix_stream_socket (connectto ioctl read write getattr)))
+(allow shell dfroot_socket (sock_file (ioctl read write getattr lock open watch watch_reads)))
+
+; Management operations are only needed by the trusted init/root domains.
+(allow init kernel (security (setenforce load_policy)))
+(allow init self (capability2 (mac_admin)))

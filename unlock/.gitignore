@@ -1,0 +1,37 @@
+# Local environment, editor and agent configuration (also covers sandbox placeholders)
+.bash_profile
+.bashrc
+.gitconfig
+.gitmodules
+.profile
+.ripgreprc
+.zshrc
+.zprofile
+.idea
+.vscode
+.mcp.json
+.claude/
+
+# Unredacted raw evidence/logs kept locally only
+.local-raw/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# 知识库不保留原始日志与只读证据输出
+evidence/
+work/runtime-root/logs/
+*-raw.txt
+
+# Large third-party / extracted binaries (kept locally, not tracked)
+research/public-artifacts/UNVERIFIED-DO-NOT-FLASH-boot.img.bin
+research/*/.git/
+work/runtime-root/reference/*/.git/
+work/runtime-root/downloads/*.apk
+work/runtime-root/experiment-109-boot-inspect/*
+!work/runtime-root/experiment-109-boot-inspect/README.md
+research/dirtyfrag/assets/demo.gif
+
+# Local signing keys
+work/runtime-root/**/build/*.keystore

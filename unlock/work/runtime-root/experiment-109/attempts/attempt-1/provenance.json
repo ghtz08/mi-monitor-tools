@@ -1,0 +1,71 @@
+{
+  "status": "built_offline_not_installed_not_executed",
+  "created_utc": "2026-12-17T12:48:07Z",
+  "base": {
+    "project": "diabl0w/DFRoot",
+    "tag": "v4.7",
+    "commit": "49e992ef3c9f7ec03c8efea6e3cf552f7ec6a347",
+    "license": "LICENSE"
+  },
+  "variant": {
+    "name": "DFRootMin-109-test",
+    "package": "df.rootmin",
+    "version_code": 1,
+    "version_name": "0.1-test",
+    "min_sdk": 28,
+    "target_sdk": 34,
+    "permissions": [
+      "android.permission.INTERNET"
+    ],
+    "components": [
+      "df.rootmin.MainActivity"
+    ],
+    "extract_native_libs": true,
+    "signature_scheme": "v2",
+    "certificate_dn": "CN=DFRootMin Test",
+    "certificate_sha256": "7a48827d155290972204cffe1b6b7d60415f1e2aae20e6fd5bb5d2648f3b04e8"
+  },
+  "artifacts": {
+    "apk": {
+      "path": "work/runtime-root/experiment-109/build/DFRootMin-109-test.apk",
+      "bytes": 24852,
+      "sha256": "b05a5545eb6699bb8e9cc20c2529819fd1025a83699aee797852b9b0f23c839d"
+    },
+    "libdfroot_stripped": {
+      "path": "work/runtime-root/experiment-109/build/libdfroot.stripped.so",
+      "bytes": 21016,
+      "sha256": "d57e768f9650b00fee91973a261505dedf19b1f4e8e9f258084343a64b6a0baa"
+    },
+    "libdfroot_unstripped": {
+      "path": "work/runtime-root/experiment-109/build/libdfroot.unstripped.so",
+      "bytes": 29896,
+      "sha256": "d9b9c1fcf6c378a30819f236751806d4ce2d01f6b83e0fba991bf357f60fd658"
+    },
+    "test_keystore": {
+      "path": "work/runtime-root/experiment-109/build/test.keystore",
+      "bytes": 2590,
+      "sha256": "73d771384a213ad54d89fefeea2276da1016f0917ec121c6d2d2b1b7dca8e81e"
+    }
+  },
+  "device_static_basis": {
+    "build_incremental": "OS3.0.109.0.UFFMAMN",
+    "kernel_release": "5.15.148-android14-11-g37010446f523",
+    "libbase_sha256": "e2ae544fd269592393a3f5568dda29a300ab6e20a55d57ad9b8f60b1f096f284",
+    "init_sha256": "847cf7f7b02baaebd71ca710c81d9bf75ac350811a717aa03a5133e937b0c915",
+    "target_symbol": "_ZN7android4base10LogMessageD1Ev",
+    "target_symbol_file_offset": "0x24c90",
+    "target_first_instruction": "0xd10183ff",
+    "tail_code_cave_file_offset": "0x4c950",
+    "tail_code_cave_zero_slack": 1712,
+    "payload_length": 492,
+    "payload_padded": 496,
+    "payload_entry_delta": 172,
+    "hook_branch_encoding": "0x14009f5b"
+  },
+  "documented_limits": [
+    "No APK installation or Activity start has been performed.",
+    "No page-cache write or exploit primitive has been triggered on the device.",
+    "The root shell design has not been verified at runtime.",
+    "The bundled official DFRoot LKM vermagic was not tested by loading it."
+  ]
+}

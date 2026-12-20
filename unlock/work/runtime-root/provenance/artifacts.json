@@ -1,0 +1,87 @@
+{
+  "reviewed_at": "2026-12-17T12:18:48Z",
+  "state": "downloaded_and_statically_reviewed_only_not_installed_not_executed",
+  "downloads": [
+    {
+      "name": "DFRoot_4.7.apk",
+      "path": "work/runtime-root/downloads/DFRoot_4.7.apk",
+      "bytes": 84071,
+      "sha256": "9e193ffdaada8577e14a04fb19403256b3fa4991fae1331c7956e083c098a7b1",
+      "github_api_digest": "sha256:9e193ffdaada8577e14a04fb19403256b3fa4991fae1331c7956e083c098a7b1",
+      "provenance": {
+        "repository": "https://github.com/diabl0w/DFRoot",
+        "release": "https://github.com/diabl0w/DFRoot/releases/tag/v4.7",
+        "published_at": "2026-10-22T22:19:18Z",
+        "tag": "v4.7",
+        "tag_commit": "49e992ef3c9f7ec03c8efea6e3cf552f7ec6a347",
+        "asset_url": "https://github.com/diabl0w/DFRoot/releases/download/v4.7/DFRoot_4.7.apk"
+      },
+      "android": {
+        "package": "df.root",
+        "version_code": 407,
+        "version_name": "4.7",
+        "min_sdk": 32,
+        "target_sdk": 37,
+        "signer_certificate_dn": "CN=KSU Manager",
+        "signer_certificate_sha256": "195bf7247e66ed412bdabad9bc8b3a7293f892b8aa6ff296ab0e9d2c32f47e2d",
+        "apksigner_verify": "v2 true; one signer",
+        "declared_permissions": [
+          "android.permission.INTERNET",
+          "android.permission.RECEIVE_BOOT_COMPLETED",
+          "android.permission.WAKE_LOCK",
+          "android.permission.QUERY_ALL_PACKAGES"
+        ],
+        "native_entries": [
+          "lib/arm64-v8a/libbootstrap.so",
+          "lib/arm64-v8a/libdfroot.so"
+        ]
+      },
+      "review_status": "not_approved_for_installation_original_v4.7_bootstrap_would_issue_BLKROSET_on_protected_block_nodes"
+    },
+    {
+      "name": "KernelSU_v3.3.1_32680-release.apk",
+      "path": "work/runtime-root/downloads/KernelSU_v3.3.1_32680-release.apk",
+      "bytes": 13637206,
+      "sha256": "b4a059ace71de2fa65cc7f12b1c58d55fc23ab25e057ee4230ce779742abe450",
+      "github_api_digest": "sha256:b4a059ace71de2fa65cc7f12b1c58d55fc23ab25e057ee4230ce779742abe450",
+      "provenance": {
+        "repository": "https://github.com/tiann/KernelSU",
+        "release": "https://github.com/tiann/KernelSU/releases/tag/v3.3.1",
+        "published_at": "2026-10-12T22:52:06Z",
+        "tag": "v3.3.1",
+        "asset_url": "https://github.com/tiann/KernelSU/releases/download/v3.3.1/KernelSU_v3.3.1_32680-release.apk"
+      },
+      "android": {
+        "package": "me.weishu.kernelsu",
+        "version_code": 32680,
+        "version_name": "v3.3.1",
+        "min_sdk": 31,
+        "target_sdk": 37,
+        "signer_certificate_dn": "CN=KernelSU, OU=KernelSU, O=KernelSU, L=KernelSU",
+        "signer_certificate_sha256": "c371061b19d8c7d7d6133c6a9bafe198fa944e50c1b31c9d8daa8d7f1fc2d2d6",
+        "apksigner_verify": "v2 true; one signer; not a Google Play provenance check",
+        "has_arm64_libksud": true,
+        "declared_permissions_observed": [
+          "android.permission.INTERNET",
+          "android.permission.ACCESS_NETWORK_STATE",
+          "android.permission.RECEIVE_BOOT_COMPLETED",
+          "android.permission.POST_NOTIFICATIONS",
+          "android.permission.FOREGROUND_SERVICE",
+          "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+        ]
+      },
+      "review_status": "downloaded_only_manager_would_only_be_used_to_supply_libksud_so_by_original_DFRoot_flow_not_root_by_itself_not_approved_for_installation"
+    }
+  ],
+  "source_references": {
+    "research_DFRoot_master": {
+      "commit": "7a6513a69ce4c1a90b68d857c26347bf166ffe10",
+      "description": "post-v4.7 master adds libbase fallback when libc++ hook selection fails; not identical to release tag"
+    },
+    "work_reference_DFRoot_v4.7": {
+      "path": "work/runtime-root/reference/DFRoot-v4.7",
+      "commit": "49e992ef3c9f7ec03c8efea6e3cf552f7ec6a347",
+      "description": "exact tag v4.7 source; only libc++.so hook, no libbase fallback"
+    }
+  }
+}

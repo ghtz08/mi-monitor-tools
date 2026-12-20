@@ -2,7 +2,7 @@
 
 ## 项目结构
 
-本仓库只维护 REDMI G Pro 27U 的 Android 应用。Kotlin 源码位于 `src/`，界面和服务配置位于 `res/` 与 `AndroidManifest.xml`。构建工具和设备授权步骤见 [README.md](README.md)。
+本仓库维护 REDMI G Pro 27U 的 Android 应用及同一设备的运行时 Root 研究资料。Kotlin 源码位于 `src/`，界面和服务配置位于 `res/` 与 `AndroidManifest.xml`；研究资料位于 `unlock/`，其接手规则、设备操作确认要求和脱敏要求见 [unlock/AGENTS.md](unlock/AGENTS.md)，其中记录的设备操作不属于应用的默认验证步骤。构建工具和设备授权步骤见 [README.md](README.md)。
 
 - `Main` 管理设置，`Monitor` 负责读取设备状态和执行切换，`PlayerEvents` 接收可选的播放器窗口通知。
 - `Parser` 和 `Player` 解析诊断输出，`Search` 决定是否切换，`Cadence` 控制采样间隔。
